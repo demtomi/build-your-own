@@ -1,0 +1,87 @@
+# Step 00: Your AI system
+
+**What you get:** one business folder your AI works in, with a map of your business, rules the AI follows, a daily backup to a private GitHub repo, and an end-of-day routine that keeps it current.
+
+**Done when:** you ask your AI a question about your business and it answers from the folder, and the backup log says OK.
+
+The AI follows the parts below in order. The owner checks each one.
+
+## Part 1. Ask first
+
+Ask these one at a time:
+
+1. Mac or Windows?
+2. Claude Code or Codex, and is it on a paid plan? (Both work. Stay with one.)
+3. Do you have a GitHub account? If not, help them make one at github.com first.
+4. Does iCloud or OneDrive sync your Desktop and Documents? If yes, the business folder goes at `~/business`, outside the synced folders. Git inside a synced folder causes trouble.
+5. Is this the only computer you will work on? If two, one writes at a time.
+
+## Part 2. The business map
+
+Send the owner to `1-interview-prompt.md`. They paste it into the chat app that knows them best and answer the interview. That takes about an hour and can be split over days.
+
+They save the result as `~/business-intake/BUSINESS-MAP.md`. Check its last line is `END OF BUSINESS-MAP`. If not, the document is cut off: ask them to say "continue" in that chat and save the rest.
+
+## Part 3. Tools
+
+- Git: Mac `xcode-select --install`. Windows: Git for Windows from git-scm.com.
+- GitHub CLI from cli.github.com, then `gh auth login` and `gh auth setup-git`.
+
+Check: `gh auth status` shows their login.
+
+## Part 4. Rules and safety
+
+1. Write their personal rules from `files/personal-rules.md` into the tool's personal instructions file (Claude Code: `~/.claude/CLAUDE.md`). Fill the "About me" lines from `BUSINESS-MAP.md`. Show it before saving.
+2. Claude Code: copy `files/guard.sh` to `~/business/_system/guard.sh` (`chmod +x`) and `files/claude-settings.json` to `~/business/.claude/settings.json`. Codex: build the equivalent (see AGENTS.md).
+3. Prove the guard works. Run: `echo test > .env.probe && cat .env.probe`. It must be blocked. If it runs, the guard is not loaded. Fix it before going on.
+
+## Part 5. Build the folder (plan first)
+
+1. Read `BUSINESS-MAP.md`. Show the owner the folder tree and the root `CLAUDE.md` you will write (a short map of the folders plus their rules, under 150 lines). Create nothing until they say "go".
+2. Create the folders. In each working folder write `CLAUDE.md`, `STATUS.md`, `OPEN-ITEMS.md`, `DECISIONS.md` and `_session/` from the map's "Folder contents".
+3. Write an `AGENTS.md` at the root with the line `Read CLAUDE.md in this folder and follow it.` so either tool finds the rules.
+
+Check: show the tree and the count of folders against the map.
+
+## Part 6. Copy files in (copy, never move)
+
+1. For each line under "Files to copy in", print the source's file count and size.
+2. Copy into the matching folder.
+3. Print the destination's count and size, and a table proving they match.
+4. Skip anything that looks like a password, key or `.env` file (name only, never open it), anything over 50 MB, and any folder with a `.git` inside. List what you skipped and why.
+
+The owner deletes the originals later, by hand, if they want.
+
+## Part 7. Private backup repo
+
+1. Copy `files/gitignore` to `~/business/.gitignore`. Show it.
+2. `git init -b main`.
+3. Before the first commit, list every file that would be committed and scan for anything that looks like a key or password (`sk-`, `sk_live_`, `ghp_`, `github_pat_`, `AKIA`, `BEGIN PRIVATE KEY`, `password=`). Stop and show any hit.
+4. Commit "first snapshot".
+5. Ask the owner to confirm the name, then `gh repo create <their-login>/business --private --source . --push`. It must be PRIVATE.
+6. Prove it: `git rev-parse HEAD` must equal the hash from `git ls-remote origin main`. Show both.
+
+## Part 8. Daily backup
+
+Mac:
+1. Copy `files/backup.sh` to `~/business/_system/backup.sh`, `chmod +x`.
+2. Copy `files/backup.plist` to `~/Library/LaunchAgents/com.business.backup.plist`, replacing `HOME_DIR` with their home folder path (the output of `echo $HOME`).
+3. `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.business.backup.plist`
+4. Test now: `launchctl kickstart -k gui/$(id -u)/com.business.backup`, wait 20 seconds, show the last 20 lines of `~/Library/Logs/business-backup.log` and the local and remote hashes.
+
+Windows: write a PowerShell version of `backup.sh` with the same checks and schedule it in Task Scheduler. Test it the same way.
+
+Check: the log says OK and the hashes match. It runs at 23:30 when the computer is on. Asleep, it runs on wake. Off, it does not run.
+
+## Part 9. End-of-day routine
+
+Claude Code: copy `files/end-of-day.md` to `~/business/.claude/skills/end-of-day/SKILL.md`. Codex: build the equivalent.
+
+Check: the owner types `/end-of-day` and it runs.
+
+## Habits to teach before you finish
+
+- One task per session. Start a fresh session for an unrelated task.
+- For anything big: "interview me first, then write a plan", then build.
+- Always give the AI a way to check its work ("show me the count before and after").
+- Rules that must never bend go in the guard, not only in a text file.
