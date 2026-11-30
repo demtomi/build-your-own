@@ -34,6 +34,10 @@ Clone https://github.com/demtomi/build-your-own into ~/build-your-own (or pull i
 
 All steps are written.
 
+## Library
+
+Prompts to paste once and skills to install for daily use, in [library/](library/). Every one works in Claude Code and Codex.
+
 ## Update
 
 Your AI pulls the latest version each time a step prompt runs. To update by hand: `git -C ~/build-your-own pull`.
