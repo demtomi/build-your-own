@@ -1,6 +1,6 @@
 # Step 00: Your AI system
 
-**What you get:** one business folder your AI works in, with a map of your business, rules the AI follows, a daily backup to a private GitHub repo, and an end-of-day routine that keeps it current.
+**What you get:** one business folder your AI works in, with a map of your business, rules the AI follows (including how it remembers what you correct), a session-start briefing, a daily backup to a private GitHub repo, and an end-of-day routine that keeps it current.
 
 **Done when:** you ask your AI a question about your business and it answers from the folder, and the backup log says OK.
 
@@ -32,16 +32,19 @@ Check: `gh auth status` shows their login.
 ## Part 4. Rules and safety
 
 1. Write their personal rules from `files/personal-rules.md` into the tool's personal instructions file (Claude Code: `~/.claude/CLAUDE.md`). Fill the "About me" lines from `BUSINESS-MAP.md`. Show it before saving.
-2. Claude Code: copy `files/guard.sh` to `~/business/_system/guard.sh` (`chmod +x`) and `files/claude-settings.json` to `~/business/.claude/settings.json`. Codex: build the equivalent (see AGENTS.md).
+2. Claude Code: copy `files/guard.sh` and `files/session-start.sh` to `~/business/_system/` (`chmod +x` both) and `files/claude-settings.json` to `~/business/.claude/settings.json`. The settings file loads the guard before every action and runs the session-start script when a session opens. Codex: build the equivalent (see AGENTS.md).
 3. Prove the guard works. Run: `echo test > .env.probe && cat .env.probe`. It must be blocked. If it runs, the guard is not loaded. Fix it before going on.
+4. Prove session start works. Once `STATUS.md` exists (Part 5), start a new session in `~/business`. Your AI must open by quoting the top of `STATUS.md` and `OPEN-ITEMS.md`. Come back to this check after Part 5.
 
 ## Part 5. Build the folder (plan first)
 
-1. Read `BUSINESS-MAP.md`. Show the owner the folder tree and the root `CLAUDE.md` you will write (a short map of the folders plus their rules, under 150 lines). Create nothing until they say "go".
+1. Read `BUSINESS-MAP.md`. Read `files/example-tree.md` to see the shape, a made-up business, not theirs. Show the owner the folder tree and the root `CLAUDE.md` you will write (a short map of the folders plus their rules, under 150 lines). Create nothing until they say "go".
 2. Create the folders. In each working folder write `CLAUDE.md`, `STATUS.md`, `OPEN-ITEMS.md`, `DECISIONS.md` and `_session/` from the map's "Folder contents".
-3. Write an `AGENTS.md` at the root with the line `Read CLAUDE.md in this folder and follow it.` so either tool finds the rules.
+3. Write a root `STATUS.md` and `OPEN-ITEMS.md` too. The session-start script from Part 4 prints their top lines.
+4. Write an `AGENTS.md` at the root with the line `Read CLAUDE.md in this folder and follow it.` so either tool finds the rules.
+5. Create `~/business/_system/logs/` (one log line per run of anything that runs by itself) and `~/business/_system/kits/` (reusable method kits that later steps add). Put a one-line `README.md` in each that says what it is for.
 
-Check: show the tree and the count of folders against the map.
+Check: show the tree and the count of folders against the map. Show that `_system/logs/` and `_system/kits/` exist. Run the session-start check from Part 4.
 
 ## Part 6. Copy files in (copy, never move)
 
@@ -78,6 +81,35 @@ Check: the log says OK and the hashes match. It runs at 23:30 when the computer 
 Claude Code: copy `files/end-of-day.md` to `~/business/.claude/skills/end-of-day/SKILL.md`. Codex: build the equivalent.
 
 Check: the owner types `/end-of-day` and it runs.
+
+## Part 10. Your key safe
+
+Later steps connect your AI to your tools with API keys. A key is like a password. This part sets up the one safe way keys enter your business folder, before you need one.
+
+How it works, in plain words for the owner:
+- Keys live in one file, `~/business/.env`. Only your computer user can read it. It never goes to GitHub.
+- You put a key in by double-clicking a small program and pasting. Nothing shows on screen. You never open the file by hand.
+- Your AI never sees a key. It can list which keys exist, and it can run a command with the keys loaded. If a key value ever shows up in the output, the output is blocked.
+
+1. Copy the folder `files/keys/` to `~/business/_system/keys/`. Copy, do not move. Mac: `chmod +x` the `.command` and `.sh` files.
+2. Read the three files aloud to the owner in plain words:
+   - `add-key.command` (Mac) or `add-key.ps1` (Windows): the owner runs it, types the key name you give them, and pastes the key. It saves the key, locks the file to their user, and adds `.env` to `.gitignore`.
+   - `check-keys.sh`: you run it. It prints each key name with SET or EMPTY and its length. Never a value.
+   - `with-keys.sh`: you run a command through it. It loads the keys for that one command and blocks any output that contains a key value.
+3. Practice with a fake key. Tell the owner the name `PRACTICE_KEY` and to paste any made-up text, like `hello12345`.
+   - Mac: open Finder, press Cmd+Shift+H, open `business`, then `_system`, then `keys`, and double-click `add-key.command`. If the Mac says it cannot open it, right-click it, choose Open, then Open again.
+   - Windows: open File Explorer, go to your user folder, `business`, `_system`, `keys`, right-click `add-key.ps1` and choose Run with PowerShell.
+   - When it says "Saved PRACTICE_KEY", the owner types "key saved" in the chat.
+4. Run `zsh ~/business/_system/keys/check-keys.sh`. Windows: build the same check in PowerShell, names and lengths only.
+5. Run `zsh ~/business/_system/keys/with-keys.sh sh -c '[ -n "$PRACTICE_KEY" ] && echo LOADED'`.
+6. Teach the three rules, then leave the practice key in place. The owner can overwrite it later.
+   - Never paste a key into this chat. If it happens, remove the message, make a new key in the tool and delete the old one.
+   - Ask for the narrowest key: read-only first, only the data needed.
+   - When a job is done, turn write access back off.
+
+Check: `check-keys.sh` shows `PRACTICE_KEY  SET` and `Kept out of GitHub: yes`, and step 5 prints `LOADED`.
+
+These scripts stop accidents: a key in the chat, in GitHub, or in output on screen. They are not a vault. That is why every key you make should be as small as the job.
 
 ## Habits to teach before you finish
 

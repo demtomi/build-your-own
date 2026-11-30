@@ -23,16 +23,16 @@ Clone https://github.com/demtomi/build-your-own into ~/build-your-own (or pull i
 
 | Step | What you build | Done when |
 |---|---|---|
-| 00 Your AI system | A business folder your AI works in, its rules, a daily backup, an end-of-day routine | Your AI answers questions about your business from the folder, and the backup log says OK |
-| 01 Process audit and map | A map of one process you want the system to run | You agree the map is how the work really happens |
-| 02 Data audit and cleaning | Clean data for that one process | The data passes the checks the map names |
-| 03 Your first tool | A page or dashboard on Vercel | It is live and you use it |
-| 04 Morning brief | A daily summary of what needs you | It arrives every morning |
-| 05 Replace one paid tool | Your own version of one tool you pay for | You cancel the subscription |
-| 06 Keep it running | Checks that tell you when something breaks | A broken run reaches you |
-| Advanced | n8n on your own server, for work that runs all day | On demand |
+| [00 Your AI system](steps/00-your-ai-system/) | A business folder your AI works in, its rules, a daily backup, an end-of-day routine | Your AI answers questions about your business from the folder, and the backup log says OK |
+| [01 Map one process](steps/01-map-one-process/) | A process-mapping kit in your folder, and a short map of one process you verified | You agree the map is how the work really happens |
+| [02 Check the data](steps/02-check-the-data/) | Every data source the process uses, checked, backed up and cleaned by your AI, with a way back | The checks pass and you can undo every change |
+| [03 Your first tool](steps/03-your-first-tool/) | A page or dashboard on Vercel for that process | It is live and you used it 3 times in a week |
+| [04 Morning brief](steps/04-morning-brief/) | A daily message with what needs you today | It arrives 5 mornings in a row |
+| [05 Replace one paid tool](steps/05-replace-one-paid-tool/) | The easiest paid tool to replace, found by interview, rebuilt small | You cancel the subscription |
+| [06 Keep it running](steps/06-keep-it-running/) | An audit page with run, test and failure logs your AI reads to fix things | A run you broke on purpose shows on the page and your AI fixes it from the log |
+| [What's next](steps/99-whats-next/) | A short look at where you can go from here | Not a step |
 
-Step 00 is ready. The others are coming.
+All steps are written.
 
 ## Update
 

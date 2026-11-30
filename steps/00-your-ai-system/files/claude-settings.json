@@ -17,8 +17,25 @@
   },
   "hooks": {
     "PreToolUse": [
-      { "matcher": "Bash|Edit|Write|Read",
-        "hooks": [ { "type": "command", "command": "zsh \"$CLAUDE_PROJECT_DIR/_system/guard.sh\"" } ] }
+      {
+        "matcher": "Bash|Edit|Write|Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "zsh \"$CLAUDE_PROJECT_DIR/_system/guard.sh\""
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "zsh \"$CLAUDE_PROJECT_DIR/_system/session-start.sh\""
+          }
+        ]
+      }
     ]
   }
 }
