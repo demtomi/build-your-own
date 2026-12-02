@@ -9,6 +9,7 @@ Verified by the owner: yes
 
 Trigger: someone fills in the contact form on the website
 Result: a call is in the calendar, or the lead is closed with a reason
+Time today: estimated 20 min | timed 17 min (2026-01-16)
 
 Steps
 1. Read the form message | owner | email | 2 | keep

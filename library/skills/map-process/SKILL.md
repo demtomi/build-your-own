@@ -20,7 +20,7 @@ At most 10 questions, one at a time. Only ask what the description left out:
 - Where the data comes from and where it goes.
 
 ## 3. Write PROCESS-MAP.md
-Put it in the folder the process belongs to. One line per step. It must fit on one screen. If it does not, cut it. Never write paragraphs.
+Put it in the folder the process belongs to. One line per step. It must fit on one screen. If it does not, cut it. Never write paragraphs. If `~/business/_system/kits/process-mapping/` exists, follow its `OUTPUT-RULES.md` too: write `PROCESS-MAP.html` beside the map, and rebuild it in the same turn whenever the map changes.
 
 ```text
 # [Process name]

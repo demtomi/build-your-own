@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time saved</title>
+<style>
+  :root { --ink:#16202a; --soft:#5b6773; --line:#dde3e8; --bg:#f6f8fa; --card:#fff; --accent:#0a7d5a; --warn:#a15c00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:960px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { margin:0 0 4px; font-size:28px; }
+  .sub { color:var(--soft); margin:0 0 24px; }
+  .tabs { display:flex; gap:8px; margin-bottom:20px; }
+  .tabs button { font:inherit; padding:8px 16px; border:1px solid var(--line); background:var(--card); border-radius:8px; cursor:pointer; color:var(--ink); }
+  .tabs button[aria-selected="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:24px; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .tile .n { font-size:32px; font-weight:700; color:var(--accent); line-height:1.1; }
+  .tile .l { color:var(--soft); font-size:14px; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); font-size:15px; vertical-align:top; }
+  th { background:#eef2f5; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--soft); }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tr:last-child td { border-bottom:0; }
+  .est { color:var(--warn); font-size:12px; margin-left:4px; }
+  .empty { background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:32px; text-align:center; color:var(--soft); }
+  .foot { color:var(--soft); font-size:14px; margin-top:16px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Time saved</h1>
+  <p class="sub" id="sub"></p>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-totals" aria-selected="true">Totals</button>
+    <button role="tab" id="t-uses" aria-selected="false">Every use</button>
+  </div>
+  <section id="p-totals">
+    <div class="tiles" id="tiles"></div>
+    <div id="by-process"></div>
+  </section>
+  <section id="p-uses" hidden>
+    <div id="uses"></div>
+  </section>
+  <p class="foot" id="foot"></p>
+</main>
+
+<script id="settings" type="application/json">{"currency":"__CURRENCY__","hourly":"__HOURLY__"}</script>
+<script id="ledger" type="text/plain">
+<!-- LEDGER START -->
+date,process,kind,minutes_before,minutes_before_source,minutes_after,minutes_saved,money_saved,note
+<!-- LEDGER END -->
+</script>
+
+<script>
+(function () {
+  var settings = JSON.parse(document.getElementById("settings").textContent);
+  var raw = document.getElementById("ledger").textContent
+    .replace(/<!-- LEDGER (START|END) -->/g, "")
+    .replace(/<\\\//g, "</")
+    .trim();
+
+  function parseCsv(text) {
+    var rows = [], row = [], field = "", inQ = false, i, c;
+    for (i = 0; i < text.length; i++) {
+      c = text[i];
+      if (inQ) {
+        if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+        else if (c === '"') { inQ = false; }
+        else { field += c; }
+      } else if (c === '"') { inQ = true; }
+      else if (c === ",") { row.push(field); field = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(field); field = "";
+        if (row.length > 1 || row[0] !== "") rows.push(row);
+        row = [];
+      } else { field += c; }
+    }
+    row.push(field);
+    if (row.length > 1 || row[0] !== "") rows.push(row);
+    return rows;
+  }
+
+  var table = parseCsv(raw);
+  var head = table.shift() || [];
+  var all = table.map(function (r) {
+    var o = {};
+    head.forEach(function (h, k) { o[h.trim()] = (r[k] || "").trim(); });
+    o.mb = parseFloat(o.minutes_before) || 0;
+    o.ma = parseFloat(o.minutes_after) || 0;
+    o.ms = parseFloat(o.minutes_saved) || 0;
+    o.money = parseFloat(o.money_saved) || 0;
+    return o;
+  });
+  var real = all.filter(function (r) { return r.kind === "real"; });
+  var tests = all.length - real.length;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+  function hours(min) { return (Math.round(min / 6) / 10).toFixed(1); }
+  function money(v) {
+    try { return new Intl.NumberFormat(undefined, { style: "currency", currency: settings.currency }).format(v); }
+    catch (e) { return settings.currency + " " + v.toFixed(2); }
+  }
+  function sum(rows, key) { return rows.reduce(function (a, r) { return a + r[key]; }, 0); }
+
+  var timed = real.filter(function (r) { return r.minutes_before_source === "timed"; });
+  var estCount = real.length - timed.length;
+
+  document.getElementById("sub").textContent =
+    "Real uses only. Hourly value " + money(parseFloat(settings.hourly) || 0) + ".";
+
+  var tiles = document.getElementById("tiles");
+  if (!real.length) {
+    tiles.innerHTML = "";
+    document.getElementById("by-process").innerHTML = '<div class="empty">No real uses yet.</div>';
+    document.getElementById("uses").innerHTML = '<div class="empty">No real uses yet.</div>';
+  } else {
+    [
+      [hours(sum(real, "ms")), "hours saved, all real uses"],
+      [money(sum(real, "money")), "money saved, all real uses"],
+      [String(real.length), "real uses"],
+      [hours(sum(timed, "ms")), "hours saved, timed baselines only"]
+    ].forEach(function (t) {
+      tiles.insertAdjacentHTML("beforeend", '<div class="tile"><div class="n">' + esc(t[0]) + '</div><div class="l">' + esc(t[1]) + "</div></div>");
+    });
+
+    var names = [];
+    real.forEach(function (r) { if (names.indexOf(r.process) < 0) names.push(r.process); });
+    var html = '<table><thead><tr><th>Process</th><th class="num">Uses</th><th class="num">Hours saved</th><th class="num">Money saved</th></tr></thead><tbody>';
+    names.forEach(function (n) {
+      var rows = real.filter(function (r) { return r.process === n; });
+      var hasEst = rows.some(function (r) { return r.minutes_before_source !== "timed"; });
+      html += "<tr><td>" + esc(n) + (hasEst ? '<span class="est">estimated baseline</span>' : "") + '</td><td class="num">' + rows.length +
+        '</td><td class="num">' + hours(sum(rows, "ms")) + '</td><td class="num">' + esc(money(sum(rows, "money"))) + "</td></tr>";
+    });
+    html += '<tr><td><strong>All processes</strong></td><td class="num"><strong>' + real.length + '</strong></td><td class="num"><strong>' +
+      hours(sum(real, "ms")) + '</strong></td><td class="num"><strong>' + esc(money(sum(real, "money"))) + "</strong></td></tr></tbody></table>";
+    document.getElementById("by-process").innerHTML = html;
+
+    var list = real.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    var u = '<table><thead><tr><th>Date</th><th>Process</th><th class="num">Before (min)</th><th class="num">After (min)</th><th class="num">Saved (min)</th><th class="num">Money</th><th>Note</th></tr></thead><tbody>';
+    list.forEach(function (r) {
+      u += "<tr><td>" + esc(r.date) + "</td><td>" + esc(r.process) + '</td><td class="num">' + r.mb +
+        (r.minutes_before_source === "timed" ? "" : '<span class="est">est.</span>') + '</td><td class="num">' + r.ma +
+        '</td><td class="num">' + r.ms + '</td><td class="num">' + esc(money(r.money)) + "</td><td>" + esc(r.note) + "</td></tr>";
+    });
+    u += "</tbody></table>";
+    document.getElementById("uses").innerHTML = u;
+  }
+
+  document.getElementById("foot").textContent =
+    tests + " test run" + (tests === 1 ? "" : "s") + " left out of every total." +
+    (estCount ? " " + estCount + " real use" + (estCount === 1 ? " uses" : "s use") + " an estimated baseline (marked est.)." : "");
+
+  function show(which) {
+    var totals = which === "totals";
+    document.getElementById("p-totals").hidden = !totals;
+    document.getElementById("p-uses").hidden = totals;
+    document.getElementById("t-totals").setAttribute("aria-selected", totals);
+    document.getElementById("t-uses").setAttribute("aria-selected", !totals);
+  }
+  document.getElementById("t-totals").addEventListener("click", function () { show("totals"); });
+  document.getElementById("t-uses").addEventListener("click", function () { show("uses"); });
+})();
+</script>
+</body>
+</html>

@@ -28,8 +28,8 @@ The app may ask you to approve what your AI wants to do. Approve what you unders
 
 | Step | What you build | Done when |
 |---|---|---|
-| [00 Your AI system](steps/00-your-ai-system/) | A business folder your AI works in, its rules, a daily backup, an end-of-day routine | Your AI answers questions about your business from the folder, and the backup log says OK |
-| [01 Map one process](steps/01-map-one-process/) | A process-mapping kit in your folder, and a short map of one process you verified | You agree the map is how the work really happens |
+| [00 Your AI system](steps/00-your-ai-system/) | A business folder your AI works in, its rules, a daily backup, an end-of-day routine, and a Time saved page that fills as you build | Your AI answers questions about your business from the folder, and the backup log says OK |
+| [01 Map one process](steps/01-map-one-process/) | A process-mapping kit in your folder, and a short map of one process you verified, with a picture of it | You agree the map is how the work really happens |
 | [02 Check the data](steps/02-check-the-data/) | Every data source the process uses, checked, backed up and cleaned by your AI, with a way back | The checks pass and you can undo every change |
 | [03 Your first tool](steps/03-your-first-tool/) | A page or dashboard on Vercel for that process | It is live and you used it 3 times in a week |
 | [04 Morning brief](steps/04-morning-brief/) | A daily message with what needs you today | It arrives 5 mornings in a row |

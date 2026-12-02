@@ -25,7 +25,10 @@ This is an example for a made-up business: a small cleaning company with two own
     session-start.sh
     backup.sh
     logs/               One log line per run of anything that runs by itself.
-    kits/               Reusable method kits your AI follows (for example process-mapping).
+    kits/               Reusable method kits your AI follows (for example process-mapping, time-saved).
+    time-saved.csv      One row per use of anything you built. The numbers behind the Time saved page.
+    time-saved.html     The Time saved page. Your AI rebuilds it from the CSV.
+    time-saved-settings.md   Your hourly value, used for the money figure.
 ```
 
 Each working folder (`00-` to `05-`) holds the same files:

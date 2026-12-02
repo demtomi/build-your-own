@@ -14,6 +14,7 @@ Then:
 1. Ask me only about what my description left out: what starts it, who does each step, which tool, how many minutes, what goes wrong. At most 10 questions, one at a time.
 2. Write PROCESS-MAP.md. One line per step: who, tool, minutes, data used. Add the trigger, each decision and its rule, and the exceptions.
 3. The whole map must fit on one screen. If it does not, cut it.
+4. If ~/business/_system/kits/process-mapping/ exists, follow its OUTPUT-RULES.md: write PROCESS-MAP.html beside the map, and rebuild it whenever the map changes.
 Map how it really happens today, not how it should happen.
 ```
 

@@ -17,3 +17,11 @@ Prompts and skills for the Build Your Own course. Every one works in the Claude 
 | [08 Writing in my voice](prompts/08-writing-in-my-voice.md) | Every step |
 
 Skills and how to install them: [skills/README.md](skills/README.md).
+
+## Kits
+
+A kit is a method your AI follows, with its files. A step copies it into your business folder. You do not install a kit yourself.
+
+| Kit | Installed by | For |
+|---|---|---|
+| [time-saved](kits/time-saved/KIT.md) | Step 00 | The ledger of time and money your system saves, and the Time saved page |

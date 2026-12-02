@@ -125,6 +125,10 @@ Check: the record went back, then forward, and the owner saw both. Now the owner
 
 Check: the owner confirms the write key is revoked and the line is gone, and the read script still prints its count.
 
+## Post your win
+
+Nothing from this step runs on its own yet, so the Time saved page still has no real uses. Ask the owner to take a screenshot of the counts table from `DATA-AUDIT.md` (records found, records changed) and post it in the Wins channel with one line on what was wrong. No customer names or ids in the screenshot.
+
 ## Common mistakes
 
 - Fixing records by hand. It is slow, and nothing tells you what changed.

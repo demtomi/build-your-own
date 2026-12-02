@@ -28,8 +28,9 @@ Check: a table of the scores, and one tool picked by the owner.
 1. Ask: what are the 3 to 5 things you do in this tool every week?
 2. Write them as the scope in `PLAN.md`. Everything else is out.
 3. Do not rebuild features the owner does not use.
+4. Record a baseline for each job: how many minutes one go takes in the old tool today. Best guess first (`estimated`), then ask the owner to time one real go with a clock (`timed`). Follow `~/business/_system/kits/time-saved/KIT.md`, "The baseline". Use the job's name as the process name.
 
-Check: the plan lists 3 to 5 jobs and an explicit "out of scope" list. The owner approved it.
+Check: the plan lists 3 to 5 jobs and an explicit "out of scope" list. The owner approved it. Each job has baseline minutes in `PLAN.md`, marked `timed` or `estimated`.
 
 ## Part 4. Export your data first
 
@@ -47,6 +48,8 @@ Do not go on until the counts match.
 3. Logs from day one, in the format from step 03.
 4. Keys through the loader from step 02. Never in code.
 
+Runs while you build and test are tests (`kind=test` in the ledger).
+
 Check: each of the 3 to 5 jobs works on the owner's real data. The owner did each one.
 
 ## Part 6. Run both for 2 weeks
@@ -54,8 +57,9 @@ Check: each of the 3 to 5 jobs works on the owner's real data. The owner did eac
 1. The owner does real work in the new tool.
 2. Every time they have to open the old one, they tell you, and you add one line to `OPEN-ITEMS.md` with the reason.
 3. Fix what is missing, one at a time.
+4. Every real use of a job in the new tool is one ledger row and a rebuilt Time saved page, as `~/business/_system/kits/time-saved/KIT.md` says. A use in the old tool is not a row.
 
-Check: after 2 weeks, the list of "had to open the old one" is empty or the owner says it is fine to leave out.
+Check: the ledger has `real` rows for the new tool's jobs. After 2 weeks, the list of "had to open the old one" is empty or the owner says it is fine to leave out.
 
 ## Part 7. Cancel
 
@@ -64,6 +68,10 @@ Check: after 2 weeks, the list of "had to open the old one" is empty or the owne
 3. Write the saving into `DECISIONS.md`: the tool, the monthly cost, the date, and the yearly saving.
 
 Check: the owner confirms the cancellation, and `DECISIONS.md` has the line.
+
+## Post your win
+
+Open the Time saved page for the owner. They take a screenshot of it and post it in the Wins channel with one line on the tool they cancelled and what it cost a month.
 
 ## Common mistakes
 

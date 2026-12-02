@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process map: Lead to booked call</title>
+<!--
+TEMPLATE. The content below is the invented example from EXAMPLE.md.
+Replace every piece of it with the content of PROCESS-MAP.md. Keep the styling and the structure.
+Pieces you repeat:
+  .step       one card per step. Add class "flag" when the step has a problem flag, and fill .why.
+  .arrow      between two steps. Add class "handoff" and the text "owner to system" when who changes.
+  .mark       one of: keep, automate, remove, unsure.
+-->
+<style>
+  :root { --ink:#16202a; --soft:#5b6773; --line:#d5dce2; --bg:#f6f8fa; --card:#fff; --accent:#0a5fa8; --warn:#b3261e; --ok:#0a7d5a; --amber:#a15c00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { margin:0 0 4px; font-size:28px; }
+  h2 { font-size:14px; text-transform:uppercase; letter-spacing:.05em; color:var(--soft); margin:32px 0 8px; }
+  .meta { color:var(--soft); margin:0 0 4px; }
+  .badge { display:inline-block; padding:2px 10px; border-radius:99px; font-size:13px; font-weight:600; }
+  .badge.ok { background:#dff3ea; color:var(--ok); }
+  .badge.draft { background:#fdecc8; color:var(--amber); }
+  .time { display:flex; gap:12px; margin:16px 0 0; flex-wrap:wrap; }
+  .time div { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 16px; }
+  .time b { display:block; font-size:22px; }
+  .time span { color:var(--soft); font-size:13px; }
+  .terminal { background:var(--ink); color:#fff; border-radius:10px; padding:10px 16px; margin-top:24px; }
+  .terminal small { color:#b9c4cd; display:block; font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+  .step { position:relative; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px 12px 56px; }
+  .step .n { position:absolute; left:14px; top:12px; width:30px; height:30px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; }
+  .step .what { font-weight:600; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+  .chip { font-size:13px; padding:1px 10px; border-radius:99px; background:#eef2f5; color:var(--ink); }
+  .mark.keep { background:#dff3ea; color:var(--ok); }
+  .mark.automate { background:#dbe9f7; color:var(--accent); }
+  .mark.remove { background:#f7dcda; color:var(--warn); }
+  .mark.unsure { background:#fdecc8; color:var(--amber); }
+  .step.flag { border-color:var(--warn); border-width:2px; }
+  .why { color:var(--warn); font-size:14px; margin-top:6px; }
+  .why::before { content:"\2691  "; }
+  .arrow { height:28px; display:flex; align-items:center; justify-content:center; color:var(--soft); font-size:13px; position:relative; }
+  .arrow::before { content:""; position:absolute; left:50%; top:0; bottom:0; border-left:2px solid var(--line); }
+  .arrow.handoff span { position:relative; background:var(--bg); padding:0 8px; font-weight:600; color:var(--accent); }
+  ul.plain { margin:0; padding:0; list-style:none; }
+  ul.plain li { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px 14px; margin-bottom:6px; }
+  ul.plain li b { font-weight:600; }
+  .total { margin-top:24px; font-size:18px; font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Lead to booked call</h1>
+  <p class="meta">Map date 2026-01-15 <span class="badge ok">Verified by the owner: yes</span></p>
+  <!-- Not verified yet: <span class="badge draft">Draft, not verified</span> -->
+
+  <div class="time">
+    <div><b>20 min</b><span>Time today, estimated</span></div>
+    <div><b>17 min</b><span>Time today, timed 2026-01-16</span></div>
+    <!-- No timed run yet: <div><b>not yet</b><span>Time today, timed</span></div> -->
+  </div>
+
+  <div class="terminal"><small>Trigger</small>Someone fills in the contact form on the website</div>
+
+  <h2>The flow</h2>
+  <div class="step"><span class="n">1</span><div class="what">Read the form message</div>
+    <div class="chips"><span class="chip">owner</span><span class="chip">email</span><span class="chip">2 min</span><span class="chip mark keep">keep</span></div></div>
+  <div class="arrow"></div>
+  <div class="step"><span class="n">2</span><div class="what">Check if the person is already a customer</div>
+    <div class="chips"><span class="chip">owner</span><span class="chip">CRM</span><span class="chip">2 min</span><span class="chip mark automate">automate</span></div></div>
+  <div class="arrow"></div>
+  <div class="step flag"><span class="n">3</span><div class="what">Decide if the lead is a fit</div>
+    <div class="chips"><span class="chip">owner</span><span class="chip">none</span><span class="chip">3 min</span><span class="chip mark keep">keep</span></div>
+    <div class="why">About 1 in 4 forms is spam, deleted with no reply</div></div>
+  <div class="arrow"></div>
+  <div class="step"><span class="n">4</span><div class="what">Reply with the booking link</div>
+    <div class="chips"><span class="chip">owner</span><span class="chip">email</span><span class="chip">3 min</span><span class="chip mark automate">automate</span></div></div>
+  <div class="arrow handoff"><span>owner to system</span></div>
+  <div class="step"><span class="n">5</span><div class="what">Wait for the booking</div>
+    <div class="chips"><span class="chip">system</span><span class="chip">calendar tool</span><span class="chip">0 min</span><span class="chip mark keep">keep</span></div></div>
+  <div class="arrow handoff"><span>system to owner</span></div>
+  <div class="step flag"><span class="n">6</span><div class="what">If no booking in 3 days, send one reminder</div>
+    <div class="chips"><span class="chip">owner</span><span class="chip">email</span><span class="chip">3 min</span><span class="chip mark automate">automate</span></div>
+    <div class="why">Still silent after 7 days: close as "no reply"</div></div>
+  <div class="arrow"></div>
+  <div class="step"><span class="n">7</span><div class="what">Log the lead and the outcome</div>
+    <div class="chips"><span class="chip">owner</span><span class="chip">spreadsheet</span><span class="chip">4 min</span><span class="chip mark automate">automate</span></div></div>
+  <div class="arrow handoff"><span>owner to system</span></div>
+  <div class="step"><span class="n">8</span><div class="what">Send a confirmation after the booking</div>
+    <div class="chips"><span class="chip">system</span><span class="chip">calendar tool</span><span class="chip">0 min</span><span class="chip mark keep">keep</span></div></div>
+
+  <div class="terminal"><small>Result</small>A call is in the calendar, or the lead is closed with a reason</div>
+
+  <h2>Decisions</h2>
+  <ul class="plain">
+    <li><b>Is it a fit?</b> Yes if the budget is above the minimum price and the request is a service we offer. Otherwise a polite no.</li>
+    <li><b>Remind or close?</b> Remind once after 3 days. If still silent after 7, close as "no reply".</li>
+  </ul>
+
+  <h2>Exceptions</h2>
+  <ul class="plain">
+    <li><b>Spam or sales pitches.</b> About 1 in 4 forms. Delete with no reply.</li>
+    <li><b>The lead asks for a price before a call.</b> About 1 in 5. Send the price range and the booking link.</li>
+    <li><b>The booking link fails.</b> Rare. Reply by hand and book the call.</li>
+  </ul>
+
+  <h2>Data sources</h2>
+  <ul class="plain">
+    <li><b>Contact form submissions.</b> The website form tool. Export or read-only access.</li>
+    <li><b>Customers.</b> The CRM. Read-only access.</li>
+    <li><b>Lead log.</b> One spreadsheet. Read and write.</li>
+    <li><b>Calendar.</b> The calendar tool. Read-only access.</li>
+  </ul>
+
+  <p class="total">Total: 17 minutes per run. 12 minutes could be automated (steps 2, 4, 6, 7).</p>
+</main>
+</body>
+</html>

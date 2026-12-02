@@ -36,8 +36,11 @@ Check: every item has a test, and all of them print a result.
 1. Build one page that shows, for every item: the last run time, the last result, the last test result and the last failure.
 2. An item turns red when its last run was too long ago, or its last result was ERROR, or its test failed.
 3. Keep it on the owner's computer. If it shows customer data, it does not go online without a login.
+4. Save it as `~/business/_system/audit.html`. Add a link on it to `time-saved.html`, the Time saved page in the same folder.
+5. Record the baseline for the audit: how many minutes the owner spends today checking by hand that everything on the list ran. Best guess first (`estimated`), then ask them to time one real check with a clock (`timed`). Follow `~/business/_system/kits/time-saved/KIT.md`, "The baseline". Use `Audit check` as the process name.
+6. Each real audit run, with the tests rerun and the page refreshed for the owner to read, is one ledger row and a rebuilt Time saved page, as the kit says. The same audit twice in one day counts once. After the third real run, ask the owner for their own minutes, as the kit says.
 
-Check: the page lists every item with its last run time.
+Check: the page lists every item with its last run time, and its link opens the Time saved page. The baseline is written down, marked `timed` or `estimated`.
 
 ## Part 5. A message when it breaks
 
@@ -52,8 +55,13 @@ Check: cause one failure and show the message arriving.
 3. The owner types: "something is broken, read the logs and fix it".
 4. You read the log first. Say what you found. Fix it. Rerun the test.
 5. Undo the break if the fix did not already do so.
+6. Every run in this part is a test (`kind=test` in the ledger).
 
 Check: the owner saw the red item, you found the cause in the log, and the test passes again. Show the log lines before and after.
+
+## Post your win
+
+Open the Time saved page for the owner. They take a screenshot of it and post it in the Wins channel with one line on what they now keep running.
 
 ## Habits
 

@@ -15,6 +15,7 @@ Ask these one at a time:
 3. Do you have a GitHub account? If not, help them make one at github.com first.
 4. Does iCloud or OneDrive sync your Desktop and Documents? If yes, the business folder goes at `~/business`, outside the synced folders. Git inside a synced folder causes trouble.
 5. Is this the only computer you will work on? If two, one writes at a time.
+6. What is one hour of this work worth? Your own rate, or the pay of the person who does the work. Your AI uses it to show the money your system saves. Ask for the currency too. If the owner does not know, suggest this: yearly take-home pay of the person who does the work, divided by 2,000 working hours. Ask for that yearly number, do the sum, show it, and let the owner keep it or change it. Write down how the number was chosen.
 
 ## Part 2. The business map
 
@@ -45,8 +46,14 @@ Check: `gh auth status` shows their login.
 3. Write a root `STATUS.md` and `OPEN-ITEMS.md` too. The session-start script from Part 4 prints their top lines.
 4. Write an `AGENTS.md` at the root with the line `Read CLAUDE.md in this folder and follow it.` so either tool finds the rules.
 5. Create `~/business/_system/logs/` (one log line per run of anything that runs by itself) and `~/business/_system/kits/` (reusable method kits that later steps add). Put a one-line `README.md` in each that says what it is for.
+6. Install the time-saved kit. Copy the folder `~/build-your-own/library/kits/time-saved/` to `~/business/_system/kits/time-saved/`. Copy, do not move. Read `KIT.md` in it.
+   - Write `~/business/_system/time-saved-settings.md` from the owner's answer to Part 1 question 6, in the three-line shape `KIT.md` shows.
+   - Create `~/business/_system/time-saved.csv` with only the header line from `KIT.md`.
+   - Build `~/business/_system/time-saved.html` from the template, following `KIT.md`, "Rebuilding the page".
+   - Add this line to the root `CLAUDE.md`: `Every time something I built runs for real, follow _system/kits/time-saved/KIT.md and add a row to the time-saved ledger.`
+   - Tell the owner in two lines: from now on your system records the time and money it saves, and test runs are never counted.
 
-Check: show the tree and the count of folders against the map. Show that `_system/logs/` and `_system/kits/` exist. Run the session-start check from Part 4.
+Check: show the tree and the count of folders against the map. Show that `_system/logs/` and `_system/kits/` exist. Show the settings file, the CSV header line, and the page open in the owner's browser saying "No real uses yet". Run the session-start check from Part 4.
 
 ## Part 6. Copy files in (copy, never move)
 

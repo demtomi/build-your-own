@@ -11,8 +11,9 @@ The AI follows the parts below in order. The owner checks each one.
 1. Start with the owner's own folder: `OPEN-ITEMS.md` and `STATUS.md` in each working folder, and the tool from step 03.
 2. Ask what else they check first thing every morning. Calendar and email can come later, read-only.
 3. Pick at most four sources for the first version.
+4. Record the baseline: how many minutes the owner spends each morning today, finding out what needs them. Their best guess is the estimate. Ask them to time one real morning with a clock. Follow `~/business/_system/kits/time-saved/KIT.md`, "The baseline", and write the numbers in `DECISIONS.md`.
 
-Check: a list of the sources, each one reachable by a script today.
+Check: a list of the sources, each one reachable by a script today, and the baseline minutes marked `timed` or `estimated`.
 
 ## Part 2. Pick the channel
 
@@ -24,7 +25,7 @@ If it is Telegram, give the owner the clicks one at a time to make a bot and fin
 
 1. Write a script in `~/business/_system/tools/` that builds the message. Five lines or fewer for the first version. Each line points to a real item.
 2. Show the owner the message in the chat first.
-3. Send it once, by hand, to the owner.
+3. Send it once, by hand, to the owner. This send is a test (`kind=test` in the ledger).
 4. Ask: what is missing, and what is noise?
 
 Check: the message arrives, and every line points to a real item in the source. Show the item for each line.
@@ -38,6 +39,8 @@ Ask the owner which fits them:
 
 Check: a test run at a set time, and the log line for it. Show both.
 
+From the first scheduled morning on, each brief the owner reads is one real use. Write one ledger row per morning and rebuild the Time saved page, as `~/business/_system/kits/time-saved/KIT.md` says. Two briefs on the same day count once. After the third real morning, ask the owner how many minutes they spend reading and acting on the brief, as the kit says.
+
 ## Part 5. Make failure loud
 
 1. Every run writes one line to `~/business/_system/logs/` in the format from step 03.
@@ -49,7 +52,11 @@ Check: stop the script on purpose once. The owner sees the failure.
 
 After 3 mornings, ask the owner what they actually read and what they skipped. Make one change based on that. Log it in `DECISIONS.md`.
 
-Check: the brief has arrived 5 mornings in a row, and there is one logged change.
+Check: the brief has arrived 5 mornings in a row, there is one logged change, and the ledger has a `real` row for each morning. Show the rows and the page.
+
+## Post your win
+
+Open the Time saved page for the owner. They take a screenshot of it and post it in the Wins channel with one line on the brief.
 
 ## Common mistakes
 
