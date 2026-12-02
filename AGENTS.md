@@ -12,6 +12,7 @@ You are helping a business owner who is not a developer. They build their own AI
 
 ## Rules that never bend
 
+- The owner never types a command. You run every command yourself. Ask the owner only for what you cannot do: sign in to a website, click in another app, double-click a file in their file manager, or approve a prompt.
 - Ask before anything that sends a message, deletes a file, spends money or changes a live system.
 - Copy files, never move them, unless the owner says "move".
 - Never ask for, write down or repeat a password, API key, login code or bank detail. If the owner types one, tell them to remove it.
@@ -21,4 +22,4 @@ You are helping a business owner who is not a developer. They build their own AI
 
 ## If you are Codex
 
-Some files in a step are written for Claude Code (settings.json, hooks, skills). When a step uses one, build the Codex equivalent from Codex's own current documentation, and tell the owner what you built and how to check it.
+The owner uses the Codex app. Some files in a step are written for Claude Code (settings.json, hooks, skills). When a step uses one, build the Codex equivalent from Codex's own current documentation, and tell the owner what you built and how to check it.

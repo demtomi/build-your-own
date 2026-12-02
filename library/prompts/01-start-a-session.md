@@ -4,7 +4,7 @@
 
 **Step:** every
 
-**When to use:** You open a fresh session to work on one part of your business.
+**When to use:** You open a fresh session in the app, with your business folder selected, to work on one part of your business.
 
 ```text
 Read CLAUDE.md, STATUS.md and OPEN-ITEMS.md in [folder name].

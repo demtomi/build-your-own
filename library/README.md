@@ -1,6 +1,6 @@
 # Library
 
-Prompts and skills for the Build Your Own course. Every one works in Claude Code and Codex.
+Prompts and skills for the Build Your Own course. Every one works in the Claude app and the Codex app.
 
 - **Prompts** (`prompts/`): paste one when you need it once. Replace the parts in [brackets].
 - **Skills** (`skills/`): install one when you need it every day. Then type its name.

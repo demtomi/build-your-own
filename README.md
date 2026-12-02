@@ -1,23 +1,28 @@
 # Build Your Own
 
-Build your own AI system for your business, step by step, with Claude Code or Codex.
+Build your own AI system for your business, step by step, with the Claude app or the Codex app.
 
-You do not need to write code. You paste a prompt, your AI reads this repo and does the work, and you check the result.
+You do not need to write code, and you never type a command. You paste a prompt, your AI reads this repo and does the work, and you check the result. Your AI runs every command itself.
 
 ## What you need
 
-- Claude Code or Codex on a paid plan (about USD 100 a month). Pick one and stay with it.
-- A Mac or a Windows computer.
+- The Claude app (Claude Code is in its Code tab) or the Codex app, on a paid plan (about USD 100 a month). Pick one and stay with it. Get the Claude app at https://claude.com/download.
+- A Mac or a Windows computer. Everything you build stays in folders on your own computer.
 - A free GitHub account.
 - A few hours a week.
 
 ## How to start
 
-Open Claude Code or Codex in an empty folder and paste this:
+1. Install the Claude app from https://claude.com/download, or the Codex app. Open it and sign in.
+2. Claude app: open the Code tab. Codex app: start a new session.
+3. Choose an empty folder on your computer, or create one. This is only a starting place. Your AI makes and manages the folders for your business.
+4. Paste this into the chat:
 
 ```text
 Clone https://github.com/demtomi/build-your-own into ~/build-your-own (or pull it if it is already there). Read AGENTS.md in it, then run step 00 with me.
 ```
+
+The app may ask you to approve what your AI wants to do. Approve what you understand. Ask your AI to explain the rest.
 
 ## The steps
 
@@ -36,11 +41,15 @@ All steps are written.
 
 ## Library
 
-Prompts to paste once and skills to install for daily use, in [library/](library/). Every one works in Claude Code and Codex.
+Prompts to paste once and skills to install for daily use, in [library/](library/). Every one works in the Claude app and the Codex app.
 
 ## Update
 
-Your AI pulls the latest version each time a step prompt runs. To update by hand: `git -C ~/build-your-own pull`.
+Your AI pulls the latest version each time a step prompt runs. To update by hand, paste this into the chat:
+
+```text
+Update ~/build-your-own to the latest version.
+```
 
 ## License
 

@@ -35,7 +35,7 @@ An API key is a long code that lets your AI talk to a tool on your behalf. Start
 3. Say what you found in one line, including whether the tool offers read-only keys, scopes or roles. Some tools use a different kind of login than a plain key. Say so if that is the case.
 4. Give the owner the clicks one at a time. One click or one screen per message. Wait for the owner to say "done" before the next.
 5. Choose the narrowest access: read-only, and only the data this process needs.
-6. Give the key a name: the tool's name in capitals plus `_API_KEY`, for example `XERO_API_KEY`. Tell the owner to copy the key in the tool, then run `add-key` from `~/business/_system/keys/` the same way as the practice key in step 00, using that name.
+6. Give the key a name: the tool's name in capitals plus `_API_KEY`, for example `XERO_API_KEY`. Tell the owner to copy the key in the tool, then double-click `add-key` in the `keys` folder inside `_system` in their business folder, the same way as the practice key in step 00, using that name.
 7. If the owner pastes the key into this chat, stop. Tell them to remove that message, create a new key in the tool and revoke the pasted one. Never repeat it.
 
 Check: the owner says "key saved" and `check-keys.sh` shows the name as SET. You do not open the file. Part 4 proves the key works.
@@ -92,7 +92,7 @@ Check: the owner spot-checked 10 records and said "approved" in this chat.
 ## Part 10. Turn on write access, one click at a time
 
 1. Repeat Part 3 for write access. Same method: read the tool's help pages, one click at a time, wait for "done".
-2. The new key goes on its own line in the key file, named `TOOLNAME_WRITE_KEY`. The owner pastes it themselves. Never in the chat.
+2. The new key goes on its own line in the key file, named `TOOLNAME_WRITE_KEY`. The owner saves it themselves with `add-key`, the same way. Never in the chat.
 3. Write access is for this tool only, and only for what the cleanup changes.
 
 Check: the owner says the write key is saved. Do not test it with a write.

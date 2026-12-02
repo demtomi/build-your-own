@@ -17,7 +17,7 @@ Check: the owner agrees the list is complete.
 
 1. Each item writes one line per run to `~/business/_system/logs/`, in the format from step 03: `YYYY-MM-DD HH:MM:SS tool-name OK|ERROR short message`.
 2. The backup writes to its own log from step 00. Add one line to `backup.sh` so it also writes an OK or ERROR line in the shared format.
-3. An item that runs online writes its line wherever its host keeps logs. Pick the simplest way for your computer to read them, and tell the owner how.
+3. An item that runs online writes its line wherever its host keeps logs. Pick the simplest way for you to read them, and tell the owner where they live.
 
 Check: one log line from every item on the list. Show them.
 

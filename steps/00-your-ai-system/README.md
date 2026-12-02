@@ -11,7 +11,7 @@ The AI follows the parts below in order. The owner checks each one.
 Ask these one at a time:
 
 1. Mac or Windows?
-2. Claude Code or Codex, and is it on a paid plan? (Both work. Stay with one.)
+2. The Claude app (Code tab) or the Codex app, and is it on a paid plan? (Both work. Stay with one.)
 3. Do you have a GitHub account? If not, help them make one at github.com first.
 4. Does iCloud or OneDrive sync your Desktop and Documents? If yes, the business folder goes at `~/business`, outside the synced folders. Git inside a synced folder causes trouble.
 5. Is this the only computer you will work on? If two, one writes at a time.
@@ -20,12 +20,14 @@ Ask these one at a time:
 
 Send the owner to `1-interview-prompt.md`. They paste it into the chat app that knows them best and answer the interview. That takes about an hour and can be split over days.
 
-They save the result as `~/business-intake/BUSINESS-MAP.md`. Check its last line is `END OF BUSINESS-MAP`. If not, the document is cut off: ask them to say "continue" in that chat and save the rest.
+They give you the result: they paste the text into this session, or tell you where the downloaded file is. You save it as `~/business-intake/BUSINESS-MAP.md`. The owner makes no folder and saves no file by hand. Check its last line is `END OF BUSINESS-MAP`. If not, the document is cut off: ask them to say "continue" in that chat and paste you the rest.
 
 ## Part 3. Tools
 
-- Git: Mac `xcode-select --install`. Windows: Git for Windows from git-scm.com.
-- GitHub CLI from cli.github.com, then `gh auth login` and `gh auth setup-git`.
+You run these. The owner only clicks what a window asks.
+
+- Git: Mac `xcode-select --install` (a Mac window asks the owner to click Install). Windows: Git for Windows from git-scm.com.
+- GitHub CLI from cli.github.com, then `gh auth login --hostname github.com --git-protocol https --web` and `gh auth setup-git`. The login prints a one-time code. Give it to the owner. They open the page it names in their browser, enter the code and approve.
 
 Check: `gh auth status` shows their login.
 
@@ -34,7 +36,7 @@ Check: `gh auth status` shows their login.
 1. Write their personal rules from `files/personal-rules.md` into the tool's personal instructions file (Claude Code: `~/.claude/CLAUDE.md`). Fill the "About me" lines from `BUSINESS-MAP.md`. Show it before saving.
 2. Claude Code: copy `files/guard.sh` and `files/session-start.sh` to `~/business/_system/` (`chmod +x` both) and `files/claude-settings.json` to `~/business/.claude/settings.json`. The settings file loads the guard before every action and runs the session-start script when a session opens. Codex: build the equivalent (see AGENTS.md).
 3. Prove the guard works. Run: `echo test > .env.probe && cat .env.probe`. It must be blocked. If it runs, the guard is not loaded. Fix it before going on.
-4. Prove session start works. Once `STATUS.md` exists (Part 5), start a new session in `~/business`. Your AI must open by quoting the top of `STATUS.md` and `OPEN-ITEMS.md`. Come back to this check after Part 5.
+4. Prove session start works. Once `STATUS.md` exists (Part 5), the owner starts a new session in the app with the `~/business` folder selected. The guard and the session start only load when that folder is the one the session opens in. Your AI must open by quoting the top of `STATUS.md` and `OPEN-ITEMS.md`. Come back to this check after Part 5.
 
 ## Part 5. Build the folder (plan first)
 
@@ -99,6 +101,7 @@ How it works, in plain words for the owner:
 3. Practice with a fake key. Tell the owner the name `PRACTICE_KEY` and to paste any made-up text, like `hello12345`.
    - Mac: open Finder, press Cmd+Shift+H, open `business`, then `_system`, then `keys`, and double-click `add-key.command`. If the Mac says it cannot open it, right-click it, choose Open, then Open again.
    - Windows: open File Explorer, go to your user folder, `business`, `_system`, `keys`, right-click `add-key.ps1` and choose Run with PowerShell.
+   - A small window opens and asks for the key name, then the key. The owner types no commands. They answer those two questions.
    - When it says "Saved PRACTICE_KEY", the owner types "key saved" in the chat.
 4. Run `zsh ~/business/_system/keys/check-keys.sh`. Windows: build the same check in PowerShell, names and lengths only.
 5. Run `zsh ~/business/_system/keys/with-keys.sh sh -c '[ -n "$PRACTICE_KEY" ] && echo LOADED'`.
@@ -113,7 +116,7 @@ These scripts stop accidents: a key in the chat, in GitHub, or in output on scre
 
 ## Habits to teach before you finish
 
-- One task per session. Start a fresh session for an unrelated task.
+- One task per session. Start a fresh session in the app for an unrelated task, with your business folder selected.
 - For anything big: "interview me first, then write a plan", then build.
 - Always give the AI a way to check its work ("show me the count before and after").
 - Rules that must never bend go in the guard, not only in a text file.
