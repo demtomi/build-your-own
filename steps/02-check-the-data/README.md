@@ -18,9 +18,9 @@ Check: `DATA-AUDIT.md` has one line per source from the map, and the owner picke
 
 ## Part 2. Check the key safe
 
-Your AI must never open the key file. The guard from step 00 blocks any command or file edit that names it. That is on purpose. Do not change the guard to get around it. Use the key safe from step 00, Part 10.
+Your AI must never open the key file. The guard from step 00b blocks any command or file edit that names it. That is on purpose. Do not change the guard to get around it. Use the key safe from step 00b, Part 10.
 
-1. Run `zsh ~/business/_system/keys/check-keys.sh`. If the folder is missing, go back and do step 00, Part 10 first.
+1. Run `zsh ~/business/_system/keys/check-keys.sh`. If the folder is missing, go back and do step 00b, Part 10 first.
 2. Create two folders: `~/business/_system/tools/` (the small scripts you write for this work) and `~/business/_system/data/` (backups and undo logs, which hold customer data).
 3. Add the line `_system/data/` to `~/business/.gitignore`.
 
@@ -35,7 +35,7 @@ An API key is a long code that lets your AI talk to a tool on your behalf. Start
 3. Say what you found in one line, including whether the tool offers read-only keys, scopes or roles. Some tools use a different kind of login than a plain key. Say so if that is the case.
 4. Give the owner the clicks one at a time. One click or one screen per message. Wait for the owner to say "done" before the next.
 5. Choose the narrowest access: read-only, and only the data this process needs.
-6. Give the key a name: the tool's name in capitals plus `_API_KEY`, for example `XERO_API_KEY`. Tell the owner to copy the key in the tool, then double-click `add-key` in the `keys` folder inside `_system` in their business folder, the same way as the practice key in step 00, using that name.
+6. Give the key a name: the tool's name in capitals plus `_API_KEY`, for example `XERO_API_KEY`. Tell the owner to copy the key in the tool, then double-click `add-key` in the `keys` folder inside `_system` in their business folder, the same way as the practice key in step 00b, using that name.
 7. If the owner pastes the key into this chat, stop. Tell them to remove that message, create a new key in the tool and revoke the pasted one. Never repeat it.
 
 Check: the owner says "key saved" and `check-keys.sh` shows the name as SET. You do not open the file. Part 4 proves the key works.

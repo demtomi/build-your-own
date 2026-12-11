@@ -1,8 +1,12 @@
-# Step 00: Your AI system
+# Step 00b: Make it safe
 
-**What you get:** one business folder your AI works in, with a map of your business, rules the AI follows (including how it remembers what you correct), a session-start briefing, a daily backup to a private GitHub repo, and an end-of-day routine that keeps it current.
+**What you get:** your second brain from step 00 grows into a full business folder: rules the AI follows, a session-start briefing, a daily backup to a private GitHub repo, an end-of-day routine, and a Time saved page that fills as you build.
 
 **Done when:** you ask your AI a question about your business and it answers from the folder, and the backup log says OK.
+
+**When:** after session 2, once you used your second brain for a week. Step 00 must be done first.
+
+**Your second brain stays.** `~/business` already holds the five files, `CLAUDE.md`, `AGENTS.md`, `data/` and the `remember` skill from step 00. Keep every one of them. Add to the folder, never overwrite those files. Merge new rules and folders into the existing `CLAUDE.md`.
 
 The AI follows the parts below in order. The owner checks each one.
 
@@ -18,6 +22,8 @@ Ask these one at a time:
 6. What is one hour of this work worth? Your own rate, or the pay of the person who does the work. Your AI uses it to show the money your system saves. Ask for the currency too. If the owner does not know, suggest this: yearly take-home pay of the person who does the work, divided by 2,000 working hours. Ask for that yearly number, do the sum, show it, and let the owner keep it or change it. Write down how the number was chosen.
 
 ## Part 2. The business map
+
+Optional if the five files from step 00 already cover the business. Use it when the owner wants the full map with areas, people, tools and open work.
 
 Send the owner to `1-interview-prompt.md`. They paste it into the chat app that knows them best and answer the interview. That takes about an hour and can be split over days.
 
@@ -44,7 +50,7 @@ Check: `gh auth status` shows their login.
 1. Read `BUSINESS-MAP.md`. Read `files/example-tree.md` to see the shape, a made-up business, not theirs. Show the owner the folder tree and the root `CLAUDE.md` you will write (a short map of the folders plus their rules, under 150 lines). Create nothing until they say "go".
 2. Create the folders. In each working folder write `CLAUDE.md`, `STATUS.md`, `OPEN-ITEMS.md`, `DECISIONS.md` and `_session/` from the map's "Folder contents".
 3. Write a root `STATUS.md` and `OPEN-ITEMS.md` too. The session-start script from Part 4 prints their top lines.
-4. Write an `AGENTS.md` at the root with the line `Read CLAUDE.md in this folder and follow it.` so either tool finds the rules.
+4. `AGENTS.md` already exists from step 00. Check it still says `Read CLAUDE.md in this folder and follow it.`
 5. Create `~/business/_system/logs/` (one log line per run of anything that runs by itself) and `~/business/_system/kits/` (reusable method kits that later steps add). Put a one-line `README.md` in each that says what it is for.
 6. Install the time-saved kit. Copy the folder `~/build-your-own/library/kits/time-saved/` to `~/business/_system/kits/time-saved/`. Copy, do not move. Read `KIT.md` in it.
    - Write `~/business/_system/time-saved-settings.md` from the owner's answer to Part 1 question 6, in the three-line shape `KIT.md` shows.

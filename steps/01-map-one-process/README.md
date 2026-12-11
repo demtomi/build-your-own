@@ -4,6 +4,8 @@
 
 **Done when:** you read the map, it fits on one screen, and you say "this is how it really happens".
 
+**Works right after step 00.** If a folder or file this step names does not exist yet (`_system/`, a working folder, its `STATUS.md` or `DECISIONS.md`), create only what this step needs. If the time-saved kit is not installed yet, skip that line. Step 00b adds it later.
+
 The AI follows the parts below in order. The owner checks each one.
 
 ## Part 1. Install the kit

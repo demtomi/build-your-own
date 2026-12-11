@@ -15,7 +15,7 @@ The ledger shows the owner, in numbers, what their system saves. It is also proo
 
 ## The settings file
 
-Written in step 00, Part 1 and Part 5. Three lines:
+Written in step 00b, Part 1 and Part 5. Three lines:
 
 ```text
 Hourly value: 40

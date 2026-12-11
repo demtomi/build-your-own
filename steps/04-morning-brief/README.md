@@ -34,7 +34,7 @@ Check: the message arrives, and every line points to a real item in the source. 
 
 Ask the owner which fits them:
 
-- On their computer. Schedule it the way step 00 Part 8 scheduled the backup (Mac launchd, or Windows Task Scheduler). It runs only when the computer is on or wakes.
+- On their computer. Schedule it the way step 00b Part 8 scheduled the backup (Mac launchd, or Windows Task Scheduler). It runs only when the computer is on or wakes.
 - Online, so it runs when the laptop is off. Use a scheduled job on a service the owner already has (for example a scheduled workflow on GitHub). Explain the cost and where the keys live before you build it.
 
 Check: a test run at a set time, and the log line for it. Show both.

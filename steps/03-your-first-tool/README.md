@@ -37,8 +37,8 @@ Check: every screen in the plan opens and shows real data.
 ## Part 4. Protect it
 
 1. If the tool shows customer data, put it behind a login. Use the simplest login the host offers. Tell the owner which one and why.
-2. No keys in the code or in files that get committed. Run the secret scan from step 00 Part 7 on the tool folder.
-3. The guard from step 00 still applies.
+2. No keys in the code or in files that get committed. Run the secret scan from step 00b Part 7 on the tool folder.
+3. The guard from step 00b still applies.
 
 Check: opening the tool in a private browser window asks for the login. The secret scan finds nothing.
 
