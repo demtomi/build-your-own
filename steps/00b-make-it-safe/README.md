@@ -44,6 +44,7 @@ Check: `gh auth status` shows their login.
 2. Claude Code: copy `files/guard.sh` and `files/session-start.sh` to `~/business/_system/` (`chmod +x` both) and `files/claude-settings.json` to `~/business/.claude/settings.json`. The settings file loads the guard before every action and runs the session-start script when a session opens. Codex: build the equivalent (see AGENTS.md).
 3. Prove the guard works. Run: `echo test > .env.probe && cat .env.probe`. It must be blocked. If it runs, the guard is not loaded. Fix it before going on.
 4. Prove session start works. Once `STATUS.md` exists (Part 5), the owner starts a new session in the app with the `~/business` folder selected. The guard and the session start only load when that folder is the one the session opens in. Your AI must open by quoting the top of `STATUS.md` and `OPEN-ITEMS.md`. Come back to this check after Part 5.
+5. Copy `files/security-checklist.md` to `~/business/_system/SECURITY-CHECKLIST.md` after Part 5 creates `_system/`. Add this line to the root `CLAUDE.md`: `Run _system/SECURITY-CHECKLIST.md before anything I built goes live, and show proof for each line.` Tell the owner in one line: nothing goes live until all 8 checks pass.
 
 ## Part 5. Build the folder (plan first)
 
