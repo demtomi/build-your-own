@@ -7,6 +7,14 @@ If you already use another AI for your business, do `handoff-prompt.md` first an
 ```text
 Build my second brain in this folder: five short files about me and my business, plus a map file.
 
+Do no harm. I may already have a second brain. Make it better, never replace it or make it worse:
+- First list what is already in this folder and read every file in it. Tell me in one line what you found.
+- Never delete, empty, move or rename a file or folder that exists. If a file exists, keep every line in it and add to it.
+- Fill only headings that are empty. Never overwrite a line that is already there.
+- If my answer differs from a line already in a file, do not replace it. Show me both lines and ask which is right. Change the old line only after I say so.
+- If this runs a second time, ask only what is still missing or marked Open.
+- When you finish, show each file's line count before and after. No count may go down. If one does, put the lost lines back before you say you are done.
+
 Before you ask anything:
 - Read every file in data/import if it exists. These are handoffs from AIs I already use.
 - Fill what you can from them. Then ask ONLY what is missing or marked UNSURE.
@@ -38,7 +46,7 @@ The questions, skip any already answered:
 
 Then my rules. Do NOT ask me to invent rules. Suggest 2 or 3 from what I told you (for example, scope creep becomes "never agree to extra work without a quote"). I keep, change or drop each.
 
-Then write these files. If a file already exists, keep its headings and fill them in:
+Then write these files. If a file already exists, keep its headings and every line in it, and fill only what is empty:
 - about-me.md
 - what-i-sell.md
 - my-clients.md

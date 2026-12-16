@@ -12,7 +12,7 @@ The AI follows the parts below in order. The owner checks each one.
 
 1. Ask: Mac or Windows? Does iCloud or OneDrive sync your Desktop and Documents?
 2. Make the folder `~/business`. It sits outside the synced folders on purpose. Some people call it their second brain. It is the same thing.
-3. Copy everything in `starter/` from this step into `~/business`, hidden folders included. Copy, never move.
+3. Copy everything in `starter/` from this step into `~/business`, hidden folders included. Copy, never move. If `~/business` already exists, copy only the files that are not there yet. Never overwrite a file the owner already has.
 4. Show the owner the folder list. Check: 5 files, `CLAUDE.md`, `AGENTS.md`, `data/`, `.claude/skills/remember/`.
 5. Tell the owner to open `~/business` as the folder in their app (Claude app: Code tab, choose folder. Codex app: open the folder). Everything after this happens there.
 
