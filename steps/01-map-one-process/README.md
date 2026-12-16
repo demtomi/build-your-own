@@ -18,7 +18,7 @@ Check: `~/business/_system/kits/process-mapping/` lists the five files, and the 
 
 ## Part 2. Pick the process
 
-1. Read `~/business/BUSINESS-MAP.md`, the section on the work week.
+1. Find the owner's work week. Look in this order and use the first one that exists: the work-week section of `~/business/BUSINESS-MAP.md`, then `~/business-intake/BUSINESS-MAP.md`, then any hours audit or notes in `~/business/` that list repeat tasks. If none exists, ask the owner: "Which tasks do you repeat every week, and roughly how long does each take?" Do not stop or skip this part because a file is missing.
 2. Suggest 3 processes. Each one must repeat every week, follow rules, and cost the owner hours.
 3. For each, say in one line why you picked it.
 4. The owner picks the one they are most sick of. Do not pick for them.
